@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp com Máscara</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f0f2f5; height: 100vh; display: flex; align-items: center; }
+        .whatsapp-card { max-width: 400px; width: 100%; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .btn-whatsapp { background-color: #25d366; color: white; font-weight: bold; border: none; }
+        .btn-whatsapp:hover { background-color: #128c7e; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container d-flex justify-content-center">
+    <div class="card whatsapp-card p-4">
+        <div class="text-center mb-4">
+            <h3 class="fw-bold">Iniciar Conversa</h3>
+            <p class="text-muted">Informe o número para contato</p>
+        </div>
+        
+        <form id="whatsappForm">
+            <div class="mb-3">
+                <label for="phone" class="form-label text-secondary small fw-bold">NÚMERO DO CELULAR</label>
+                <input type="text" class="form-control form-control-lg" id="phone" placeholder="(00) 00000-0000" required>
+            </div>
+            <button type="submit" class="btn btn-whatsapp btn-lg w-100">
+                Abrir WhatsApp
+            </button>
+        </form>
+    </div>
+</div>
+
+<script src="https://unpkg.com/imask"></script>
+
+<script>
+    // Configura a máscara para o campo de telefone
+    const element = document.getElementById('phone');
+    const maskOptions = {
+      mask: '(00) 00000-0000'
+    };
+    const mask = IMask(element, maskOptions);
+
+    // Lógica do envio
+    document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // mask.unmaskedValue pega apenas os números (ex: 11999998888)
+        const pureNumber = mask.unmaskedValue;
+
+        if(pureNumber.length >= 10) {
+            const url = `https://wa.me/55${pureNumber}`;
+            window.open(url, '_blank');
+        } else {
+            alert("Por favor, preencha o número completo com DDD.");
+        }
+    });
+</script>
+
+</body>
+</html>
